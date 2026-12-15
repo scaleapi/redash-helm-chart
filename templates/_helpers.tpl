@@ -354,6 +354,14 @@ Shared environment block used across each component.
     secretKeyRef:
       name: {{ include "redash.secretName" . }}
       key: snowflakeWarehouse
+# Slack bot token for Snowflake access reminders. Optional, so pods start
+# before the key exists in the secret; empty means reminders go by email.
+- name: REDASH_SLACK_BOT_TOKEN
+  valueFrom:
+    secretKeyRef:
+      name: {{ include "redash.secretName" . }}
+      key: slackBotToken
+      optional: true
 {{- end }}
 {{- if .Values.redash.logLevel }}
 - name: REDASH_LOG_LEVEL

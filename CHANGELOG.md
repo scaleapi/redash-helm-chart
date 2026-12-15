@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.0.18
+
+- Pass an optional `slackBotToken` key from `existingSecret` to every component as `REDASH_SLACK_BOT_TOKEN`, for Snowflake access reminders sent as Slack DMs.
+
 ## 3.0.17
 
 - Use the stable `policy/v1` API for the DUA server disruption budget.

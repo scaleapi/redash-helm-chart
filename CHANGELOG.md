@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Give the install and upgrade hook jobs a writable `/tmp`, so database migrations run when the root filesystem is read-only.
+
 ## 3.0.18
 
 - Pass an optional `slackBotToken` key from `existingSecret` to every component as `REDASH_SLACK_BOT_TOKEN`, for Snowflake access reminders sent as Slack DMs.

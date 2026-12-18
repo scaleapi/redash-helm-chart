@@ -43,6 +43,10 @@ spec:
         volumeMounts:
           - name: config
             mountPath: /config
+          # Python needs a writable temp dir to import Redash, and the root
+          # filesystem may be read-only.
+          - name: tmp
+            mountPath: /tmp
         env:
         {{- include "redash.env" . | nindent 10 }}
         {{- range $key, $value := .Values.server.env }}
@@ -57,6 +61,8 @@ spec:
         - name: config
           configMap:
             name: {{ include "redash.fullname" . }}
+        - name: tmp
+          emptyDir: {}
     {{- with .Values.hookUpgradeJob.nodeSelector }}
       nodeSelector:
 {{ toYaml . | indent 8 }}

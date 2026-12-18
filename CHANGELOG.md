@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 3.0.19
 
 - Give the install and upgrade hook jobs a writable `/tmp`, so database migrations run when the root filesystem is read-only.
 

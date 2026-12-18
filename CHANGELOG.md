@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Fail the install and upgrade hook jobs when a database step fails or times out. Before, the script ran `manage.py status` afterwards and exited 0 if the database answered, so a failed migration still reported success.
+- Mark the hook job pods `karpenter.sh/do-not-disrupt`, so node consolidation can't evict them partway through the migrations.
 - Give the install and upgrade hook jobs a writable `/tmp`, so database migrations run when the root filesystem is read-only.
 
 ## 3.0.18

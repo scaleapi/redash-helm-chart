@@ -30,6 +30,36 @@ entries:
   redash:
   - apiVersion: v1
     appVersion: 11.0.0-next
+    created: "2026-12-18T13:57:32.326168-05:00"
+    dependencies:
+    - condition: redis.enabled
+      name: redis
+      repository: https://raw.githubusercontent.com/bitnami/charts/archive-full-index/bitnami
+      version: ^10.8.2
+    - condition: postgresql.enabled
+      name: postgresql
+      repository: https://raw.githubusercontent.com/bitnami/charts/archive-full-index/bitnami
+      version: ^8.10.14
+    description: Redash is an open source tool built for teams to query, visualize
+      and collaborate.
+    digest: 6f96ba21963bb4df5ff2f6595b6844463169c95101db8977ea454fff34826671
+    home: https://redash.io/
+    icon: https://redash.io/assets/images/elements/redash-logo.svg
+    keywords:
+    - redash
+    - analytics
+    - vizualisation
+    maintainers:
+    - email: owen.barton@civicactions.com
+      name: Owen Barton
+    name: redash
+    sources:
+    - https://github.com/getredash/redash
+    urls:
+    - release/redash-3.0.19.tgz
+    version: 3.0.19
+  - apiVersion: v1
+    appVersion: 11.0.0-next
     created: "2026-12-15T11:25:50.727447-05:00"
     dependencies:
     - condition: redis.enabled

@@ -20,10 +20,17 @@ spec:
         {{- with .Values.commonLabels }}
         {{- tpl (toYaml .) $ | nindent 8 }}
         {{- end }}
+      {{- /*
+        Keep Karpenter from evicting the pod to consolidate nodes: an evicted
+        pod never finishes its migrations, and the app then runs new code
+        against the old schema. podAnnotations can override this default.
+      */}}
+      {{- $annotations := dict "karpenter.sh/do-not-disrupt" "true" }}
       {{- with .Values.hookInstallJob.podAnnotations }}
-      annotations:
-        {{- tpl (toYaml .) $ | nindent 8 }}
+      {{- $annotations = merge (tpl (toYaml .) $ | fromYaml) $annotations }}
       {{- end }}
+      annotations:
+        {{- toYaml $annotations | nindent 8 }}
     spec:
     {{- with .Values.imagePullSecrets }}
       imagePullSecrets:
